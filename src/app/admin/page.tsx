@@ -9,11 +9,23 @@ import {
   ExternalLink, Sparkles, RefreshCw, Edit2, Search, Filter
 } from 'lucide-react';
 
+function normalizarPlan(plan?: string) {
+  if (plan === 'clasica' || plan === 'moderada') return 'clasica';
+  if (plan === 'basica') return 'basica';
+  return 'gala';
+}
+
+function etiquetaPlan(plan?: string) {
+  const norm = normalizarPlan(plan);
+  if (norm === 'clasica') return 'Clásica ($500)';
+  if (norm === 'basica') return 'Básica (Legacy)';
+  return 'Gala ($1,000)';
+}
+
 export default function AdminDashboard() {
   const [eventos, setEventos] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Estados del Buscador y Filtros
   const [busqueda, setBusqueda] = useState("");
   const [filtroPlan, setFiltroPlan] = useState("todos");
   const [filtroEstado, setFiltroEstado] = useState("todos");
@@ -73,14 +85,14 @@ export default function AdminDashboard() {
     }
   };
 
-  // Lógica de Filtrado Multicriterio
   const eventosFiltrados = eventos.filter((ev) => {
     const coincideTexto = 
       ev.nombre?.toLowerCase().includes(busqueda.toLowerCase()) ||
       ev.slug?.toLowerCase().includes(busqueda.toLowerCase()) ||
       ev.lugar?.toLowerCase().includes(busqueda.toLowerCase());
 
-    const coincidePlan = filtroPlan === "todos" || (ev.plan || "avanzada") === filtroPlan;
+    const planNormalizado = normalizarPlan(ev.plan);
+    const coincidePlan = filtroPlan === "todos" || planNormalizado === filtroPlan;
     const coincideEstado = filtroEstado === "todos" || (filtroEstado === "activas" ? ev.activo : !ev.activo);
 
     return coincideTexto && coincidePlan && coincideEstado;
@@ -90,7 +102,6 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-[#FAF9F6] text-[#2E2820] p-6 md:p-12 font-sans antialiased">
       <div className="max-w-6xl mx-auto space-y-8">
         
-        {/* Cabecera */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-8 rounded-3xl border border-[#EAE4D9] shadow-xs">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FAF4F0] border border-[#D4A39E]/30 rounded-full text-[#D4A39E] text-[11px] font-bold uppercase tracking-wider mb-2">
@@ -125,8 +136,6 @@ export default function AdminDashboard() {
         {/* Barra de Búsqueda y Filtros */}
         <div className="bg-white p-6 rounded-3xl border border-[#EAE4D9] shadow-xs space-y-4">
           <div className="flex flex-col md:flex-row items-center gap-4">
-            
-            {/* Buscador de texto */}
             <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A89F91]" size={16} />
               <input
@@ -137,27 +146,29 @@ export default function AdminDashboard() {
               />
             </div>
 
-            {/* Filtro por Plan */}
             <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
               <span className="text-[10px] uppercase font-bold text-[#8A8177] tracking-wider shrink-0 flex items-center gap-1">
                 <Filter size={12} /> Plan:
               </span>
-              {["todos", "avanzada", "moderada", "basica"].map((p) => (
+              {[
+                { id: "todos", label: "Todos" },
+                { id: "gala", label: "Gala" },
+                { id: "clasica", label: "Clásica" }
+              ].map((p) => (
                 <button
-                  key={p}
-                  onClick={() => setFiltroPlan(p)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer shrink-0 ${
-                    filtroPlan === p
+                  key={p.id}
+                  onClick={() => setFiltroPlan(p.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                    filtroPlan === p.id
                       ? "bg-[#2E2820] text-white shadow-xs"
                       : "bg-[#FAF9F6] text-[#7A7267] hover:bg-[#F2EFE9] border border-[#EAE4D9]"
                   }`}
                 >
-                  {p}
+                  {p.label}
                 </button>
               ))}
             </div>
 
-            {/* Filtro por Estado */}
             <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
               <select
                 value={filtroEstado}
@@ -169,7 +180,6 @@ export default function AdminDashboard() {
                 <option value="pausadas">Solo Pausadas</option>
               </select>
             </div>
-
           </div>
         </div>
 
@@ -214,14 +224,14 @@ export default function AdminDashboard() {
                         )}
                         <div>
                           <p className="font-bold text-[#2E2820]">{ev.nombre}</p>
-                          <p className="text-xs text-[#8A8177] font-mono">/invitacion/{ev.plan || 'avanzada'}/{ev.slug}</p>
+                          <p className="text-xs text-[#8A8177] font-mono">/invitacion/{ev.plan || 'gala'}/{ev.slug}</p>
                         </div>
                       </div>
                     </td>
 
                     <td className="p-4 text-xs">
                       <span className="inline-block px-2.5 py-1 rounded-full bg-[#FAF4F0] border border-[#D4A39E]/30 text-[#D4A39E] uppercase font-bold text-[10px] mr-1.5 font-sans">
-                        {ev.plan || 'Avanzada'}
+                        {etiquetaPlan(ev.plan)}
                       </span>
                       <p className="text-[#8A8177] text-[11px] mt-0.5 font-mono">
                         {ev.tipo} • {ev.estilo_visual}
@@ -250,7 +260,7 @@ export default function AdminDashboard() {
                     <td className="p-4 text-right">
                       <div className="inline-flex items-center gap-1">
                         <a
-                          href={`/invitacion/${ev.plan || 'avanzada'}/${ev.slug}?p=3`}
+                          href={`/invitacion/${ev.plan || 'gala'}/${ev.slug}?p=3`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-2 hover:bg-[#FAF4F0] text-[#554E45] hover:text-[#D4A39E] rounded-lg transition-colors"

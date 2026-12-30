@@ -8,7 +8,7 @@ import { ESTILOS } from '@/lib/eventos-config';
 import { toast } from 'sonner';
 import { 
   ArrowLeft, Save, Plus, Trash2, MessageCircle, 
-  Upload, Image as ImageIcon 
+  Upload, Image as ImageIcon, Lock, Building2, CreditCard, Users, Music 
 } from 'lucide-react';
 
 const EMOJIS_ITINERARIO = ["⛪", "💍", "🥂", "🍽️", "🎂", "💃", "👑", "📸", "🕊️", "✨"];
@@ -24,9 +24,10 @@ function EditarContent() {
 
   // 1. Configuración Técnica
   const [slug, setSlug] = useState("");
-  const [plan, setPlan] = useState("avanzada");
+  const [plan, setPlan] = useState("gala");
   const [tipo, setTipo] = useState("boda");
   const [estiloVisual, setEstiloVisual] = useState("crema_lujo");
+  const [pinAcceso, setPinAcceso] = useState("");
 
   // 2. Información Principal
   const [nombre, setNombre] = useState("");
@@ -52,7 +53,12 @@ function EditarContent() {
   const [musicaUrl, setMusicaUrl] = useState("");
   const [mesaRegalos, setMesaRegalos] = useState("");
 
-  // 6. Vestimenta e Itinerario
+  // 6. Bloques Opcionales
+  const [padres, setPadres] = useState("");
+  const [datosBancarios, setDatosBancarios] = useState("");
+  const [hospedaje, setHospedaje] = useState("");
+
+  // 7. Vestimenta e Itinerario
   const [dressCode, setDressCode] = useState("FORMAL");
   const [notaDressCode, setNotaDressCode] = useState("");
   const [itinerario, setItinerario] = useState<{ h: string; a: string; icon?: string; lugar?: string; mapa?: string }[]>([]);
@@ -68,12 +74,15 @@ function EditarContent() {
 
       if (data && !error) {
         setSlug(data.slug || "");
-        setPlan(data.plan || "avanzada");
+        const planNorm = data.plan === "moderada" ? "clasica" : data.plan === "avanzada" ? "gala" : (data.plan || "gala");
+        setPlan(planNorm);
         setTipo(data.tipo || "boda");
         setEstiloVisual(data.estilo_visual || "crema_lujo");
+        setPinAcceso(data.pin_acceso || "");
         setNombre(data.nombre || "");
         setTitulo(data.titulo || "");
         setFrase(data.frase || "");
+        setPadres(data.padres || "");
         setFecha(data.fecha || "");
         setFechaIso(data.fecha_iso ? data.fecha_iso.slice(0, 16) : "");
         setHora(data.hora || "");
@@ -85,6 +94,8 @@ function EditarContent() {
         setGaleriaUrls(Array.isArray(data.galeria) ? data.galeria : []);
         setMusicaUrl(data.musica_url || "");
         setMesaRegalos(data.mesa_regalos || "");
+        setDatosBancarios(data.datos_bancarios || "");
+        setHospedaje(data.hospedaje || "");
         setDressCode(data.dress_code || "FORMAL");
         setNotaDressCode(data.nota_dress_code || "");
         setItinerario(Array.isArray(data.itinerario) ? data.itinerario : []);
@@ -104,6 +115,7 @@ function EditarContent() {
 
     if (error) {
       console.error("Error al subir imagen:", error);
+      toast.error(`Error al subir "${file.name}": ${error.message}`);
       return null;
     }
 
@@ -158,9 +170,11 @@ function EditarContent() {
       plan,
       tipo,
       estilo_visual: estiloVisual,
+      pin_acceso: pinAcceso.trim() || null,
       nombre: nombre.trim(),
       titulo: titulo.trim(),
       frase: frase.trim(),
+      padres: padres.trim() || null,
       fecha: fecha.trim(),
       fecha_iso: fechaIso ? new Date(fechaIso).toISOString() : null,
       hora: hora.trim(),
@@ -171,6 +185,8 @@ function EditarContent() {
       foto_hero: urlFotoHeroFinal,
       galeria: listaGaleriaFinal,
       mesa_regalos: mesaRegalos.trim(),
+      datos_bancarios: datosBancarios.trim() || null,
+      hospedaje: hospedaje.trim() || null,
       musica_url: musicaUrl.trim(),
       dress_code: dressCode.trim(),
       nota_dress_code: notaDressCode.trim(),
@@ -191,7 +207,6 @@ function EditarContent() {
     }
   };
 
-  // Filtra los estilos para mostrar solo los que pertenecen a la categoría actual
   const estilosDisponibles = Object.values(ESTILOS).filter((est: any) => 
     est.categorias ? est.categorias.includes(tipo) : true
   );
@@ -202,7 +217,6 @@ function EditarContent() {
     <div className="min-h-screen bg-[#FAF9F6] text-[#2E2820] p-4 md:p-12 font-sans antialiased">
       <div className="max-w-4xl mx-auto space-y-8">
         
-        {/* Barra superior */}
         <div className="flex items-center justify-between">
           <Link href="/admin" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7A7267] hover:text-[#2E2820] transition-colors">
             <ArrowLeft size={16} /> Volver al Dashboard
@@ -220,10 +234,10 @@ function EditarContent() {
 
           {/* 1. CONFIGURACIÓN TÉCNICA */}
           <div className="bg-[#FAF9F6] p-6 rounded-2xl border border-[#EAE4D9] space-y-4">
-            <h2 className="text-[10px] font-bold uppercase text-[#8A8177] tracking-widest">1. Configuración de URL y Plan</h2>
+            <h2 className="text-[10px] font-bold uppercase text-[#8A8177] tracking-widest">1. Configuración de URL, Plan y Seguridad</h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div className="lg:col-span-2">
                 <label className="text-[11px] font-bold text-[#554E45] block mb-1">Slug (URL corta) *</label>
                 <input
                   required
@@ -234,15 +248,15 @@ function EditarContent() {
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#554E45] block mb-1">Plan Contratado</label>
+                <label className="text-[11px] font-bold text-[#554E45] block mb-1">Paquete</label>
                 <select
                   value={plan}
                   onChange={(e) => setPlan(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E] font-semibold text-[#D4A39E] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E] font-bold text-[#D4A39E] cursor-pointer"
                 >
-                  <option value="avanzada">Avanzada ($1,490)</option>
-                  <option value="moderada">Moderada ($790)</option>
-                  <option value="basica">Básica ($390)</option>
+                  <option value="gala">Gala ($1,000)</option>
+                  <option value="clasica">Clásica ($500)</option>
+                  {plan === "basica" && <option value="basica">Básica (Legacy)</option>}
                 </select>
               </div>
 
@@ -263,27 +277,40 @@ function EditarContent() {
                   }}
                   className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E] cursor-pointer"
                 >
-                  <option value="boda">💍 Boda</option>
-                  <option value="xv">👑 XV Años</option>
-                  <option value="cumple">🎂 Cumpleaños</option>
-                  <option value="bautizo">🕊️ Bautizo</option>
+                  <option value="boda">Boda</option>
+                  <option value="xv">XV Años</option>
+                  <option value="cumple">Cumpleaños</option>
+                  <option value="bautizo">Bautizo</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#554E45] block mb-1">Estilo Visual</label>
-                <select
-                  value={estiloVisual}
-                  onChange={(e) => setEstiloVisual(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E] cursor-pointer"
-                >
-                  {estilosDisponibles.map((est: any) => (
-                    <option key={est.id} value={est.id}>
-                      {est.nombreVisible || est.id}
-                    </option>
-                  ))}
-                </select>
+                <label className="text-[11px] font-bold text-[#554E45] mb-1 flex items-center gap-1">
+                  <Lock size={11} /> PIN Panel / QR
+                </label>
+                <input
+                  value={pinAcceso}
+                  onChange={(e) => setPinAcceso(e.target.value)}
+                  maxLength={8}
+                  placeholder="ej: 4829"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs font-mono text-center font-bold outline-none focus:border-[#D4A39E]"
+                />
               </div>
+            </div>
+
+            <div>
+              <label className="text-[11px] font-bold text-[#554E45] block mb-1">Estilo Visual (Diseño)</label>
+              <select
+                value={estiloVisual}
+                onChange={(e) => setEstiloVisual(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E] cursor-pointer"
+              >
+                {estilosDisponibles.map((est: any) => (
+                  <option key={est.id} value={est.id}>
+                    {est.nombreVisible || est.id}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
@@ -388,14 +415,14 @@ function EditarContent() {
             </div>
           </div>
 
-          {/* 4. DESTINO DE CONFIRMACIONES WHATSAPP */}
+          {/* 4. WHATSAPP */}
           <div className="bg-[#F4F6F4] p-6 rounded-2xl border border-[#8E9B8E]/30 space-y-3">
             <div className="flex items-center gap-2 text-[#4A5D4A]">
               <MessageCircle size={18} />
-              <h2 className="text-xs font-bold uppercase tracking-wider">Confirmaciones por WhatsApp (Para Básica y Moderada)</h2>
+              <h2 className="text-xs font-bold uppercase tracking-wider">Confirmaciones por WhatsApp (Para Paquete Clásica $500)</h2>
             </div>
             <p className="text-[11px] text-[#556B55]">
-              A este número de WhatsApp llegarán los mensajes de los invitados cuando hagan clic en el botón de confirmar.
+              A este número de WhatsApp llegarán los mensajes cuando el evento utilice el paquete Clásica.
             </p>
             <div className="max-w-sm">
               <label className="text-[11px] font-bold text-[#3E4D3E] block mb-1">Número de WhatsApp (con código de país sin +)</label>
@@ -463,18 +490,36 @@ function EditarContent() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="text-[11px] font-bold text-[#554E45] block mb-1">Música (.mp3 o link directo)</label>
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-bold text-[#554E45] flex items-center gap-1">
+                  <Music size={12} /> Música (.mp3 o link directo)
+                </label>
                 <input
                   value={musicaUrl}
                   onChange={(e) => setMusicaUrl(e.target.value)}
-                  placeholder="ej: /musica/cancion.mp3 o URL externa"
+                  placeholder="ej: /musica/cancion_bodas.mp3"
                   className="w-full px-3.5 py-2.5 border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E]"
                 />
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setMusicaUrl("/musica/cancion_bodas.mp3")}
+                    className="text-[10px] px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-[#EAE4D9] hover:border-[#D4A39E] text-[#554E45] cursor-pointer"
+                  >
+                    Usar melodía boda local
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMusicaUrl("")}
+                    className="text-[10px] px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-[#EAE4D9] hover:border-red-300 text-[#8A8177] cursor-pointer"
+                  >
+                    Sin música
+                  </button>
+                </div>
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#554E45] block mb-1">Mesa de Regalos (Link de tienda)</label>
+                <label className="text-[11px] font-bold text-[#554E45] block mb-1">Mesa de Regalos (Link de tienda - Opcional)</label>
                 <input
                   value={mesaRegalos}
                   onChange={(e) => setMesaRegalos(e.target.value)}
@@ -485,9 +530,55 @@ function EditarContent() {
             </div>
           </div>
 
-          {/* 6. VESTIMENTA E ITINERARIO */}
+          {/* 6. BLOQUES OPCIONALES */}
+          <div className="bg-[#FAF9F6] p-6 rounded-2xl border border-[#EAE4D9] space-y-4">
+            <div>
+              <h2 className="text-[10px] font-bold uppercase text-[#8A8177] tracking-widest">6. Bloques Opcionales</h2>
+              <p className="text-[11px] text-[#7A7267]">Si los dejas en blanco, no se mostrarán en la invitación.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label className="text-[11px] font-bold text-[#554E45] mb-1 flex items-center gap-1">
+                  <Users size={12} /> Padres o Padrinos
+                </label>
+                <input
+                  value={padres}
+                  onChange={(e) => setPadres(e.target.value)}
+                  placeholder="ej: Sr. Juan Pérez & Sra. Ana..."
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E]"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold text-[#554E45] mb-1 flex items-center gap-1">
+                  <CreditCard size={12} /> Lluvia de Sobres (CLABE / Tarjeta)
+                </label>
+                <input
+                  value={datosBancarios}
+                  onChange={(e) => setDatosBancarios(e.target.value)}
+                  placeholder="ej: BBVA • CLABE 012345678901234567"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E]"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold text-[#554E45] mb-1 flex items-center gap-1">
+                  <Building2 size={12} /> Sugerencia de Hospedaje
+                </label>
+                <input
+                  value={hospedaje}
+                  onChange={(e) => setHospedaje(e.target.value)}
+                  placeholder="ej: Hotel Quinta Real (Código: BODA26)"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#EAE4D9] rounded-xl text-xs outline-none focus:border-[#D4A39E]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 7. VESTIMENTA E ITINERARIO */}
           <div className="space-y-4">
-            <h2 className="text-[10px] font-bold uppercase text-[#8A8177] tracking-widest">6. Vestimenta e Itinerario con Lugares</h2>
+            <h2 className="text-[10px] font-bold uppercase text-[#8A8177] tracking-widest">7. Vestimenta e Itinerario</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -515,7 +606,7 @@ function EditarContent() {
               <div className="flex items-center justify-between">
                 <div>
                   <label className="text-[11px] font-bold text-[#554E45]">Puntos del Itinerario</label>
-                  <p className="text-[10px] text-slate-400">Cada actividad puede tener su propio lugar y su propio enlace de Maps.</p>
+                  <p className="text-[10px] text-slate-400">Cada actividad puede tener su propio lugar y enlace de Maps.</p>
                 </div>
                 <button
                   type="button"
@@ -618,7 +709,6 @@ function EditarContent() {
             </div>
           </div>
 
-          {/* BOTÓN FINAL */}
           <div className="pt-4 border-t border-[#EAE4D9] flex items-center justify-end gap-4">
             <Link href="/admin" className="px-6 py-3.5 text-xs font-bold text-[#7A7267] hover:text-[#2E2820] transition-colors uppercase tracking-wider">
               Cancelar
