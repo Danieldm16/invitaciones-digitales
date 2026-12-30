@@ -1,5 +1,5 @@
 // =========================================================================
-// 1. ESTILOS VISUALES ("SKINS") - CATÁLOGO COMPLETO Y ENRIQUECIDO
+// 1. ESTILOS VISUALES ("SKINS") - CON SILUETAS Y PALETAS PERSONALIZADAS
 // =========================================================================
 export const ESTILOS = {
   // -----------------------------------------------------------------------
@@ -9,6 +9,7 @@ export const ESTILOS = {
     id: "crema_lujo",
     nombreVisible: "📜 Crema Artesanal (Papelería Clásica)",
     categorias: ["boda"],
+    silueta: "editorial",
     fondo: "bg-[#F7F4EE]",
     tarjeta: "bg-[#FAF7F2] text-[#33302C] border-[#E5DEC9]",
     headerGradiente: "bg-gradient-to-b from-[#EFE8DA] to-[#FAF7F2]",
@@ -22,14 +23,22 @@ export const ESTILOS = {
     textoSecundario: "text-[#7A7267]",
     fuente: "font-serif",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#B85D43", nombre: "Terracota" },
+      { hex: "#C5A880", nombre: "Champán" },
+      { hex: "#556B2F", nombre: "Olivo" },
+      { hex: "#1B2A4A", nombre: "Azul" },
+      { hex: "#2A2A2A", nombre: "Negro" }
+    ],
   },
   black_tie: {
     id: "black_tie",
     nombreVisible: "🖤 Black Tie (Gala Ónix & Oro)",
     categorias: ["boda"],
-    fondo: "bg-[#0A0A0A]",
-    tarjeta: "bg-[#141414] text-[#F3EFE6] border-[#D4AF37]/25",
-    headerGradiente: "bg-gradient-to-b from-[#1C1A17] to-[#141414]",
+    silueta: "cinematic",
+    fondo: "bg-[#080808]",
+    tarjeta: "bg-[#121110] text-[#F3EFE6] border-[#D4AF37]/25",
+    headerGradiente: "bg-gradient-to-b from-[#1C1A17] to-[#080808]",
     acento: "text-[#E5C158]",
     acentoBg: "bg-gradient-to-r from-[#D4AF37] to-[#AA820A]",
     bordeDorado: "border-[#D4AF37]/50",
@@ -40,11 +49,19 @@ export const ESTILOS = {
     textoSecundario: "text-[#A89F91]",
     fuente: "font-serif",
     modoOscuro: true,
+    paletaVestimenta: [
+      { hex: "#0E0E0E", nombre: "Negro" },
+      { hex: "#3B0A18", nombre: "Vino" },
+      { hex: "#132920", nombre: "Esmeralda" },
+      { hex: "#141D30", nombre: "Noche" },
+      { hex: "#D4AF37", nombre: "Dorado" }
+    ],
   },
   verde_olivo: {
     id: "verde_olivo",
     nombreVisible: "🌿 Jardín & Olivo (Hacienda / Viñedo)",
     categorias: ["boda"],
+    silueta: "editorial",
     fondo: "bg-[#EDF2EB]",
     tarjeta: "bg-[#FAFCF8] text-[#20291D] border-[#C8D6C3]",
     headerGradiente: "bg-gradient-to-b from-[#DCE7D8] via-[#EDF2EB] to-[#FAFCF8]",
@@ -58,6 +75,13 @@ export const ESTILOS = {
     textoSecundario: "text-[#586C53]",
     fuente: "font-serif",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#536B4E", nombre: "Salvia" },
+      { hex: "#8DA585", nombre: "Eucalipto" },
+      { hex: "#C8A97E", nombre: "Arena" },
+      { hex: "#A66A54", nombre: "Barro" },
+      { hex: "#344430", nombre: "Bosque" }
+    ],
   },
 
   // -----------------------------------------------------------------------
@@ -67,6 +91,7 @@ export const ESTILOS = {
     id: "rosa_glam",
     nombreVisible: "👑 Rose Gold Glam (Princesa Moderna)",
     categorias: ["xv"],
+    silueta: "cinematic",
     fondo: "bg-[#FDF6F8]",
     tarjeta: "bg-white text-[#38282E] border-[#F4D3DC]",
     headerGradiente: "bg-gradient-to-b from-[#FCE4EC] to-white",
@@ -80,14 +105,22 @@ export const ESTILOS = {
     textoSecundario: "text-[#82616D]",
     fuente: "font-serif",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#E5B7C4", nombre: "Palo de Rosa" },
+      { hex: "#D4AF85", nombre: "Champán" },
+      { hex: "#82616D", nombre: "Mauve" },
+      { hex: "#4A2535", nombre: "Borgoña" },
+      { hex: "#2A2426", nombre: "Grafito" }
+    ],
   },
   azul_cenicienta: {
     id: "azul_cenicienta",
     nombreVisible: "✨ Azul Real & Plata (Cenicienta)",
     categorias: ["xv"],
+    silueta: "cinematic",
     fondo: "bg-[#060B14]",
     tarjeta: "bg-[#0B1526] text-[#E0F2FE] border-[#38BDF8]/30",
-    headerGradiente: "bg-gradient-to-b from-[#0F2342] to-[#0B1526]",
+    headerGradiente: "bg-gradient-to-b from-[#0F2342] to-[#060B14]",
     acento: "text-[#38BDF8]",
     acentoBg: "bg-gradient-to-r from-[#38BDF8] to-[#0284C7]",
     bordeDorado: "border-[#38BDF8]/40",
@@ -98,11 +131,19 @@ export const ESTILOS = {
     textoSecundario: "text-[#94A3B8]",
     fuente: "font-serif",
     modoOscuro: true,
+    paletaVestimenta: [
+      { hex: "#0F2342", nombre: "Azul Rey" },
+      { hex: "#1E3A5F", nombre: "Zafiro" },
+      { hex: "#94A3B8", nombre: "Plata" },
+      { hex: "#334155", nombre: "Acero" },
+      { hex: "#090D16", nombre: "Obsidiana" }
+    ],
   },
   lavanda_fairy: {
     id: "lavanda_fairy",
     nombreVisible: "🌸 Lavanda Etéreo (Cuento de Hadas)",
     categorias: ["xv"],
+    silueta: "editorial",
     fondo: "bg-[#F8F5FC]",
     tarjeta: "bg-white text-[#2C2138] border-[#E5DAF5]",
     headerGradiente: "bg-gradient-to-b from-[#EFE5FB] to-white",
@@ -116,6 +157,13 @@ export const ESTILOS = {
     textoSecundario: "text-[#756488]",
     fuente: "font-serif",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#DDD0F8", nombre: "Lila" },
+      { hex: "#A78BFA", nombre: "Lavanda" },
+      { hex: "#6D28D9", nombre: "Violeta" },
+      { hex: "#4C1D95", nombre: "Ciruela" },
+      { hex: "#1E1B2E", nombre: "Noche" }
+    ],
   },
 
   // -----------------------------------------------------------------------
@@ -125,9 +173,10 @@ export const ESTILOS = {
     id: "fiesta_vip",
     nombreVisible: "💜 Nightclub VIP (Neón & Antro)",
     categorias: ["cumple", "xv"],
+    silueta: "fiesta",
     fondo: "bg-[#080511]",
     tarjeta: "bg-[#120B24] text-white border-[#A855F7]/30",
-    headerGradiente: "bg-gradient-to-b from-[#210D44] to-[#120B24]",
+    headerGradiente: "bg-gradient-to-b from-[#210D44] to-[#080511]",
     acento: "text-[#C084FC]",
     acentoBg: "bg-gradient-to-r from-[#A855F7] to-[#EC4899]",
     bordeDorado: "border-[#A855F7]/40",
@@ -136,16 +185,24 @@ export const ESTILOS = {
     badge: "bg-[#251245] text-[#D8B4FE] border border-[#A855F7]/40",
     textoPrincipal: "text-white",
     textoSecundario: "text-[#A1A1AA]",
-    fuente: "font-sans",
+    fuente: "font-modern",
     modoOscuro: true,
+    paletaVestimenta: [
+      { hex: "#09090B", nombre: "Negro" },
+      { hex: "#7E22CE", nombre: "Neón" },
+      { hex: "#DB2777", nombre: "Magenta" },
+      { hex: "#3F3F46", nombre: "Humo" },
+      { hex: "#D4D4D8", nombre: "Metálico" }
+    ],
   },
   dorado_adulto: {
     id: "dorado_adulto",
     nombreVisible: "🥂 Champagne & Glam (Cumple 30 / 40 / 50)",
     categorias: ["cumple"],
-    fondo: "bg-[#111111]",
+    silueta: "cinematic",
+    fondo: "bg-[#0E0D0B]",
     tarjeta: "bg-[#1A1815] text-[#FAF8F5] border-[#D4AF37]/30",
-    headerGradiente: "bg-gradient-to-b from-[#2A241A] to-[#1A1815]",
+    headerGradiente: "bg-gradient-to-b from-[#2A241A] to-[#0E0D0B]",
     acento: "text-[#E6C665]",
     acentoBg: "bg-gradient-to-r from-[#D4AF37] to-[#B38D1B]",
     bordeDorado: "border-[#D4AF37]/45",
@@ -154,16 +211,24 @@ export const ESTILOS = {
     badge: "bg-[#2B2418] text-[#E6C665] border border-[#D4AF37]/35",
     textoPrincipal: "text-[#FAF8F5]",
     textoSecundario: "text-[#A89F91]",
-    fuente: "font-sans",
+    fuente: "font-modern",
     modoOscuro: true,
+    paletaVestimenta: [
+      { hex: "#111111", nombre: "Negro" },
+      { hex: "#E6C665", nombre: "Oro" },
+      { hex: "#B9975B", nombre: "Bronce" },
+      { hex: "#443A2B", nombre: "Espresso" },
+      { hex: "#E5E0D5", nombre: "Champán" }
+    ],
   },
   sunset_tropical: {
     id: "sunset_tropical",
     nombreVisible: "🌴 Sunset Party (Albercada / Terraza)",
     categorias: ["cumple"],
+    silueta: "fiesta",
     fondo: "bg-[#FFF8F3]",
     tarjeta: "bg-white text-[#382319] border-[#FED7AA]",
-    headerGradiente: "bg-gradient-to-b from-[#FFE5D3] to-white",
+    headerGradiente: "bg-gradient-to-b from-[#FFE5D3] to-[#FFF8F3]",
     acento: "text-[#EA580C]",
     acentoBg: "bg-gradient-to-r from-[#F97316] to-[#EA580C]",
     bordeDorado: "border-[#FDBA74]/60",
@@ -172,8 +237,15 @@ export const ESTILOS = {
     badge: "bg-[#FFEDD5] text-[#C2410C] border border-[#FDBA74]",
     textoPrincipal: "text-[#382319]",
     textoSecundario: "text-[#855B49]",
-    fuente: "font-sans",
+    fuente: "font-modern",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#FB923C", nombre: "Coral" },
+      { hex: "#FBBF24", nombre: "Ámbar" },
+      { hex: "#0D9488", nombre: "Turquesa" },
+      { hex: "#F5EFE6", nombre: "Lino" },
+      { hex: "#D97706", nombre: "Terracota" }
+    ],
   },
 
   // -----------------------------------------------------------------------
@@ -183,6 +255,7 @@ export const ESTILOS = {
     id: "celeste_angelical",
     nombreVisible: "🕊️ Celeste Ángel (Bautizo Niño)",
     categorias: ["bautizo"],
+    silueta: "editorial",
     fondo: "bg-[#F3F8FC]",
     tarjeta: "bg-white text-[#1C2C3D] border-[#CFE4F7]",
     headerGradiente: "bg-gradient-to-b from-[#E0EFFC] to-white",
@@ -196,11 +269,19 @@ export const ESTILOS = {
     textoSecundario: "text-[#5B728A]",
     fuente: "font-serif",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#DBEAFE", nombre: "Cielo" },
+      { hex: "#93C5FD", nombre: "Celeste" },
+      { hex: "#E2E8F0", nombre: "Perla" },
+      { hex: "#D6C5A7", nombre: "Arena" },
+      { hex: "#3B82F6", nombre: "Azul" }
+    ],
   },
   rosa_perla: {
     id: "rosa_perla",
     nombreVisible: "🌸 Rosa Perla & Oro (Bautizo Niña)",
     categorias: ["bautizo"],
+    silueta: "editorial",
     fondo: "bg-[#FDF6F8]",
     tarjeta: "bg-white text-[#38232B] border-[#F8D5E1]",
     headerGradiente: "bg-gradient-to-b from-[#FCE5ED] to-white",
@@ -214,11 +295,19 @@ export const ESTILOS = {
     textoSecundario: "text-[#7E5766]",
     fuente: "font-serif",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#FCE7F3", nombre: "Rubor" },
+      { hex: "#F9A8D4", nombre: "Rosa" },
+      { hex: "#F5EDE4", nombre: "Marfil" },
+      { hex: "#D4AF85", nombre: "Oro Suave" },
+      { hex: "#BE185D", nombre: "Frambuesa" }
+    ],
   },
   eucalipto_santo: {
     id: "eucalipto_santo",
     nombreVisible: "🌿 Eucalipto & Lino (Neutro / Unisex)",
     categorias: ["bautizo"],
+    silueta: "editorial",
     fondo: "bg-[#F6F7F4]",
     tarjeta: "bg-[#FCFDFB] text-[#293027] border-[#DCE3D9]",
     headerGradiente: "bg-gradient-to-b from-[#E7ECE5] to-[#FCFDFB]",
@@ -232,12 +321,20 @@ export const ESTILOS = {
     textoSecundario: "text-[#637360]",
     fuente: "font-serif",
     modoOscuro: false,
+    paletaVestimenta: [
+      { hex: "#E7ECE5", nombre: "Lino" },
+      { hex: "#9CAD98", nombre: "Eucalipto" },
+      { hex: "#C8B89E", nombre: "Beige" },
+      { hex: "#556952", nombre: "Olivo" },
+      { hex: "#4A4036", nombre: "Tierra" }
+    ],
   },
 };
 
 export const TEMAS = ESTILOS;
+
 // =========================================================================
-// 2. BASE DE DATOS DE CLIENTES
+// 2. BASE DE DATOS DE CLIENTES / DEMOS
 // =========================================================================
 export const EVENTOS = {
   // BODA: Ana & Juan
@@ -249,8 +346,9 @@ export const EVENTOS = {
     nombre: "Ana & Juan",
     titulo: "Nuestra Boda",
     frase: "Con nuestro amor, la presencia de Dios entre nosotros y la bendición de nuestros padres.",
+    padres: "Sr. Roberto Morales & Sra. Elena Garza • Sr. Carlos Ruiz & Sra. Martha Treviño",
     fecha: "Sábado 24 de Octubre",
-    fechaISO: "2026-10-24T17:00:00",
+    fechaISO: "2027-10-24T17:00:00",
     hora: "5:00 PM",
     lugar: "San Nicolás de Tolentino",
     direccion: "Ramos Arizpe, Coahuila",
@@ -259,7 +357,7 @@ export const EVENTOS = {
     foto_hero: "https://images.unsplash.com/photo-1519741497674-611481863552",
     mesa_regalos: "https://amazon.com.mx",
     id_supabase: "boda-ana-juan-2026",
-    musica_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    musica_url: "/musica/cancion_bodas.mp3",
     dressCode: "FORMAL",
     galeria: [
       "https://images.unsplash.com/photo-1519741497674-611481863552",
@@ -270,9 +368,9 @@ export const EVENTOS = {
       "https://images.unsplash.com/photo-1469371670807-013ccf25f16a"
     ],
     itinerario: [
-      { h: "5:00 PM", a: "Ceremonia Religiosa - San Nicolás de Tolentino" },
-      { h: "7:00 PM", a: "Recepción y Banquete - Hacienda del Valle" },
-      { h: "02:00 AM", a: "Fin del Evento" }
+      { h: "5:00 PM", a: "Ceremonia Religiosa", icon: "⛪", lugar: "San Nicolás de Tolentino", mapa: "https://maps.google.com" },
+      { h: "7:00 PM", a: "Recepción y Banquete", icon: "🥂", lugar: "Hacienda del Valle", mapa: "https://maps.google.com" },
+      { h: "02:00 AM", a: "Fin del Evento", icon: "✨" }
     ]
   },
 
@@ -286,7 +384,7 @@ export const EVENTOS = {
     titulo: "¡Mi cumple #28!",
     frase: "Acompáñame a cantar, bailar y festejar la vida.",
     fecha: "Sábado 21 de Noviembre",
-    fechaISO: "2026-11-21T19:30:00",
+    fechaISO: "2027-11-21T19:30:00",
     hora: "7:30 PM",
     lugar: "Terraza Real",
     direccion: "Valle Verde 170, Real del Valle",
@@ -296,6 +394,7 @@ export const EVENTOS = {
     id_supabase: "cumple-irma-28",
     mesa_regalos: "https://www.amazon.com.mx",
     musica_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    dressCode: "COCKTAIL / PARTY",
     galeria: [
       "https://images.unsplash.com/photo-1517457373958-b7bdd4587205",
       "https://images.unsplash.com/photo-1530103862676-de8c9debad1d",
@@ -304,7 +403,7 @@ export const EVENTOS = {
     ]
   },
 
-  // XV AÑOS: Sofía (Nuevo evento de prueba) 👑
+  // XV AÑOS: Sofía
   "xv-sofia": {
     tipo: "xv",
     categoria: "xv",
@@ -313,8 +412,9 @@ export const EVENTOS = {
     nombre: "Sofía",
     titulo: "Mis XV Años",
     frase: "Hay momentos en la vida que son inolvidables, y compartirlos con quienes más quiero los hace eternos.",
+    padres: "Con el amor de mis padres: Alejandro Vega & Sofía Mendoza",
     fecha: "Sábado 12 de Diciembre",
-    fechaISO: "2026-12-12T18:00:00",
+    fechaISO: "2027-12-12T18:00:00",
     hora: "6:00 PM",
     lugar: "Catedral de Santiago",
     direccion: "Zona Centro, Saltillo, Coahuila",
@@ -332,10 +432,42 @@ export const EVENTOS = {
       "https://images.unsplash.com/photo-1520854221256-17451cc331bf"
     ],
     itinerario: [
-      { h: "6:00 PM", a: "Misa de Acción de Gracias - Catedral" },
-      { h: "8:00 PM", a: "Recepción y Cena de Gala - Salón La Española" },
-      { h: "10:00 PM", a: "El Gran Vals & Brindis" },
-      { h: "11:00 PM", a: "Apertura de Pista con DJ" }
+      { h: "6:00 PM", a: "Misa de Acción de Gracias", icon: "⛪", lugar: "Catedral de Santiago", mapa: "https://maps.google.com" },
+      { h: "8:00 PM", a: "Recepción y Cena de Gala", icon: "🥂", lugar: "Salón La Española", mapa: "https://maps.google.com" },
+      { h: "10:00 PM", a: "El Gran Vals & Brindis", icon: "👑" },
+      { h: "11:00 PM", a: "Apertura de Pista con DJ", icon: "💃" }
+    ]
+  },
+
+  // BAUTIZO: Mateo
+  "bautizo-mateo": {
+    tipo: "bautizo",
+    categoria: "bautizo",
+    estiloVisual: "celeste_angelical",
+    tema: ESTILOS.celeste_angelical,
+    nombre: "Mateo",
+    titulo: "Mi Bautizo",
+    frase: "Hoy recibo la luz de Dios, la bendición de mis padres y el cariño de mis padrinos.",
+    padres: "Padrinos: Lic. Daniel Castro & Mariana López",
+    fecha: "Domingo 18 de Octubre",
+    fechaISO: "2027-10-18T12:00:00",
+    hora: "12:00 PM",
+    lugar: "Parroquia de Fátima",
+    direccion: "Saltillo, Coahuila",
+    mapa: "https://maps.google.com",
+    wa_confirmar: "528441112233",
+    foto_hero: "https://images.unsplash.com/photo-1580411786883-30583eb94985?w=1000&q=80",
+    mesa_regalos: "https://amazon.com.mx",
+    id_supabase: "bautizo-mateo-2026",
+    musica_url: "/musica/musica_bautizo.mp3",
+    dressCode: "FORMAL DE DÍA",
+    galeria: [
+      "https://images.unsplash.com/photo-1580411786883-30583eb94985?w=1000&q=80",
+      "https://images.unsplash.com/photo-1520854221256-17451cc331bf"
+    ],
+    itinerario: [
+      { h: "12:00 PM", a: "Ceremonia de Bautismo", icon: "🕊️", lugar: "Parroquia de Fátima", mapa: "https://maps.google.com" },
+      { h: "2:00 PM", a: "Comida Familiar", icon: "🍽️", lugar: "Jardín Los Nogales", mapa: "https://maps.google.com" }
     ]
   }
 };

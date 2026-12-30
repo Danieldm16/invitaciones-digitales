@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 
 export const CuentaRegresiva = ({ 
   fechaISO, 
@@ -8,7 +9,7 @@ export const CuentaRegresiva = ({
   variante = "elegante",
   estilo 
 }: { 
-  fechaISO: string, 
+  fechaISO?: string, 
   esOscuro?: boolean, 
   variante?: "elegante" | "fiesta",
   estilo?: any
@@ -18,6 +19,7 @@ export const CuentaRegresiva = ({
   useEffect(() => {
     if (!fechaISO) return;
     const fechaObjetivo = new Date(fechaISO).getTime();
+    if (isNaN(fechaObjetivo)) return;
 
     const actualizar = () => {
       const ahora = new Date().getTime();
@@ -41,51 +43,78 @@ export const CuentaRegresiva = ({
     return () => clearInterval(interval);
   }, [fechaISO]);
 
+  if (!fechaISO) return null;
+
   const acentoClase = estilo?.acento || (esOscuro ? "text-[#D4AF37]" : "text-[#C5A880]");
   const bordeClase = estilo?.bordeAcento || (esOscuro ? "border-[#D4AF37]/30" : "border-[#EAE2D5]");
-  const cajaFondo = esOscuro ? "bg-[#181614]" : "bg-white/95";
+  const cajaFondo = esOscuro ? "bg-white/[0.04]" : "bg-white/95";
+  const fuenteNumeros = estilo?.fuente === "font-modern" ? "font-modern font-bold" : "font-serif font-light";
 
-  if (variante === "fiesta") {
+  if (variante === "fiesta" || estilo?.silueta === "fiesta") {
     return (
-      <div className={`${estilo?.tarjeta || "bg-[#140F24] text-white"} border ${estilo?.bordeAcento || "border-[#8B5CF6]/25"} rounded-3xl p-7 text-center space-y-3 shadow-lg`}>
-        <p className={`text-xs uppercase font-bold ${acentoClase} tracking-widest`}>La fiesta empieza en</p>
-        <div className="grid grid-cols-4 gap-2 text-center">
-          {[
-            { val: timeLeft.dias, label: 'días' },
-            { val: timeLeft.horas, label: 'hrs' },
-            { val: timeLeft.min, label: 'min' },
-            { val: timeLeft.seg, label: 'seg' },
-          ].map((item, i) => (
-            <div key={i} className={`${esOscuro ? "bg-white/5" : "bg-black/5"} py-3 rounded-xl border ${bordeClase}`}>
-              <span className="text-3xl font-black block">{item.val}</span>
-              <span className={`text-[10px] ${acentoClase} uppercase font-bold tracking-wider`}>{item.label}</span>
-            </div>
-          ))}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+        className="px-6 py-4"
+      >
+        <div className={`${estilo?.tarjeta || "bg-[#140F24] text-white"} border ${bordeClase} rounded-3xl p-7 text-center space-y-4 shadow-lg`}>
+          <p className={`text-[10px] uppercase font-modern font-bold ${acentoClase} tracking-[0.3em]`}>
+            Cuenta Regresiva
+          </p>
+          <div className="grid grid-cols-4 gap-2 text-center">
+            {[
+              { val: timeLeft.dias, label: 'días' },
+              { val: timeLeft.horas, label: 'hrs' },
+              { val: timeLeft.min, label: 'min' },
+              { val: timeLeft.seg, label: 'seg' },
+            ].map((item, i) => (
+              <div key={i} className={`${esOscuro ? "bg-white/5" : "bg-black/5"} py-3 rounded-2xl border ${bordeClase}`}>
+                <span className="text-3xl font-modern font-extrabold block tracking-tight">
+                  {item.val < 10 ? `0${item.val}` : item.val}
+                </span>
+                <span className={`text-[9px] ${acentoClase} uppercase font-bold tracking-wider`}>{item.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </motion.section>
     );
   }
 
   return (
-    <section className="px-6 py-6 text-center space-y-4">
-      <h3 className={`text-3xl italic ${acentoClase}`}>Faltan:</h3>
-      <div className="grid grid-cols-4 gap-2 text-center">
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.6 }}
+      className="px-6 py-6 text-center space-y-4"
+    >
+      <div className="space-y-1">
+        <span className={`text-[9px] uppercase tracking-[0.35em] font-sans font-bold ${acentoClase}`}>
+          La espera termina en
+        </span>
+        <h3 className={`text-3xl italic ${acentoClase}`}>Faltan</h3>
+      </div>
+
+      <div className="grid grid-cols-4 gap-2.5 text-center">
         {[
           { val: timeLeft.dias, label: 'días' },
           { val: timeLeft.horas, label: 'horas' },
-          { val: timeLeft.min, label: 'minutos' },
-          { val: timeLeft.seg, label: 'segundos' },
+          { val: timeLeft.min, label: 'min' },
+          { val: timeLeft.seg, label: 'seg' },
         ].map((item, i) => (
-          <div key={i} className={`${cajaFondo} ${bordeClase} py-3 rounded-xl shadow-xs border`}>
-            <span className={`text-3xl font-light ${estilo?.textoPrincipal || (esOscuro ? "text-[#FAF8F5]" : "text-[#3F372C]")} block font-serif`}>
+          <div key={i} className={`${cajaFondo} ${bordeClase} py-3.5 rounded-2xl shadow-xs border`}>
+            <span className={`text-3xl ${fuenteNumeros} ${estilo?.textoPrincipal || (esOscuro ? "text-[#FAF8F5]" : "text-[#3F372C]")} block`}>
               {item.val < 10 ? `0${item.val}` : item.val}
             </span>
-            <span className={`text-[9px] ${acentoClase} uppercase tracking-wider block font-sans mt-0.5`}>
+            <span className={`text-[9px] ${acentoClase} uppercase tracking-widest block font-sans mt-0.5`}>
               {item.label}
             </span>
           </div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 };
