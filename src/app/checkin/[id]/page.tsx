@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { EVENTOS } from '@/lib/eventos-config';
 import { 
   CheckCircle2, AlertTriangle, Users, UtensilsCrossed, 
-  Clock, XCircle, ArrowRight, RefreshCw, ShieldCheck 
+  Clock, XCircle, ArrowRight, RefreshCw, ShieldCheck, Lock, Ticket
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -18,6 +18,11 @@ function CheckInContent() {
   const [evento, setEvento] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [procesando, setProcesando] = useState(false);
+
+  // Modo recepcionista protegido por PIN
+  const [esHostess, setEsHostess] = useState(false);
+  const [mostrarLoginHostess, setMostrarLoginHostess] = useState(false);
+  const [pinInput, setPinInput] = useState("");
 
   useEffect(() => {
     cargarDatosCheckIn();
@@ -35,11 +40,16 @@ function CheckInContent() {
     if (confData && !error) {
       setConfirmacion(confData);
 
-      // Buscar datos del evento
+      if (typeof window !== "undefined") {
+        const guardado = localStorage.getItem(`hostess_auth_${confData.evento}`);
+        if (guardado === "ok") setEsHostess(true);
+      }
+
       const { data: evData } = await supabase
         .from('eventos')
         .select('*')
-        .eq('id_supabase', confData.evento)
+        .or(`id_supabase.eq.${confData.evento},slug.eq.${confData.evento}`)
+        .limit(1)
         .single();
 
       if (evData) {
@@ -51,6 +61,21 @@ function CheckInContent() {
       }
     }
     setLoading(false);
+  };
+
+  const verificarPinHostess = (e: React.FormEvent) => {
+    e.preventDefault();
+    const pinCorrecto = evento?.pin_acceso?.trim() || "2026";
+    if (pinInput.trim() === pinCorrecto) {
+      setEsHostess(true);
+      setMostrarLoginHostess(false);
+      if (typeof window !== "undefined" && confirmacion?.evento) {
+        localStorage.setItem(`hostess_auth_${confirmacion.evento}`, "ok");
+      }
+      toast.success("Modo Recepcionista desbloqueado.");
+    } else {
+      toast.error("PIN incorrecto.");
+    }
   };
 
   const registrarIngreso = async () => {
@@ -129,10 +154,8 @@ function CheckInContent() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#2E2820] flex flex-col items-center justify-center p-4 md:p-8 font-sans antialiased">
-      
       <div className="w-full max-w-md space-y-6">
         
-        {/* Cabecera de Evento */}
         <div className="text-center space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-[#EAE4D9] rounded-full text-[10px] uppercase font-bold text-[#8A8177] tracking-wider shadow-xs mb-1">
             <ShieldCheck size={13} className="text-[#8E9B8E]" />
@@ -142,11 +165,81 @@ function CheckInContent() {
         </div>
 
         {/* =========================================================
-            CASO A: EL PASE ES VÁLIDO Y TODAVÍA NO INGRESA (VERDE)
+            MODO INVITADO (SOLO LECTURA - EVITA AUTO-CHECK-IN ACCIDENTAL)
         ========================================================= */}
-        {!yaIngresado ? (
+        {!esHostess ? (
+          <div className="bg-white rounded-3xl p-8 border-2 border-[#EAE4D9] shadow-xl space-y-6 text-center">
+            <div className="w-16 h-16 mx-auto rounded-full bg-[#FAF6EE] text-[#C5A880] flex items-center justify-center border border-[#C5A880]/40">
+              <Ticket size={32} />
+            </div>
+
+            <div className="space-y-1">
+              <span className="text-[10px] uppercase tracking-[0.25em] font-black text-[#8E9B8E] bg-[#F4F6F4] px-3 py-1 rounded-full">
+                {yaIngresado ? "BOLETO UTILIZADO" : "BOLETO OFICIAL VÁLIDO"}
+              </span>
+              <h2 className="text-3xl font-serif italic text-[#2E2820] pt-3 font-bold">
+                {confirmacion.nombre}
+              </h2>
+              <p className="text-xs text-[#7A7267]">
+                Presenta este código en la entrada del salón para registrar tu llegada.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-2">
+              <div className="p-4 bg-[#FAF9F6] border border-[#EAE4D9] rounded-2xl text-center space-y-1">
+                <Users size={18} className="mx-auto text-[#D4A39E]" />
+                <span className="text-[10px] uppercase font-bold text-[#8A8177] block">Lugares</span>
+                <span className="text-2xl font-black text-[#2E2820] block">{totalLugares}</span>
+              </div>
+
+              <div className="p-4 bg-[#FAF6EE] border border-[#D4AF37]/40 rounded-2xl text-center space-y-1">
+                <UtensilsCrossed size={18} className="mx-auto text-[#C5A880]" />
+                <span className="text-[10px] uppercase font-black text-[#7A623A] block">Mesa</span>
+                <span className="text-2xl font-black text-[#2E2820] block">
+                  {confirmacion.mesa || "POR ASIGNAR"}
+                </span>
+              </div>
+            </div>
+
+            {!mostrarLoginHostess ? (
+              <div className="pt-2 border-t border-[#F2EFE9]">
+                <button
+                  onClick={() => setMostrarLoginHostess(true)}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#A89F91] hover:text-[#2E2820] transition-colors cursor-pointer"
+                >
+                  <Lock size={12} /> ¿Eres recepcionista? Desbloquear Check-in
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={verificarPinHostess} className="pt-4 border-t border-[#F2EFE9] space-y-3">
+                <label className="text-[10px] uppercase tracking-wider font-bold text-[#7A7267] block">
+                  Ingresa el PIN de Recepción
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="password"
+                    inputMode="numeric"
+                    value={pinInput}
+                    onChange={(e) => setPinInput(e.target.value)}
+                    placeholder="PIN (ej. 2026)"
+                    className="flex-1 px-4 py-2.5 bg-[#FAF9F6] border border-[#EAE4D9] rounded-xl text-center text-sm font-mono outline-none focus:border-[#D4A39E]"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 bg-[#2E2820] hover:bg-black text-white rounded-xl text-xs font-bold uppercase cursor-pointer"
+                  >
+                    Entrar
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        ) : !yaIngresado ? (
+          /* =========================================================
+             MODO HOSTESS: PASE VÁLIDO LISTO PARA INGRESAR (VERDE)
+          ========================================================= */
           <div className="bg-white rounded-3xl p-8 border-2 border-emerald-500/40 shadow-xl space-y-6 text-center">
-            
             <div className="w-16 h-16 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border-2 border-emerald-200 shadow-sm animate-bounce">
               <CheckCircle2 size={36} />
             </div>
@@ -160,7 +253,6 @@ function CheckInContent() {
               </h2>
             </div>
 
-            {/* Cuadrícula de Datos Clave para la Hostess */}
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="p-4 bg-[#FAF9F6] border border-[#EAE4D9] rounded-2xl text-center space-y-1">
                 <Users size={20} className="mx-auto text-[#D4A39E]" />
@@ -190,7 +282,6 @@ function CheckInContent() {
               </div>
             )}
 
-            {/* BOTÓN GIGANTE DE REGISTRO */}
             <button
               onClick={registrarIngreso}
               disabled={procesando}
@@ -208,21 +299,19 @@ function CheckInContent() {
                 </>
               )}
             </button>
-
           </div>
         ) : (
           /* =========================================================
-             CASO B: EL PASE YA HABÍA SIDO UTILIZADO (ALERTA ROJA)
+             MODO HOSTESS: PASE YA UTILIZADO (ALERTA ROJA)
           ========================================================= */
           <div className="bg-white rounded-3xl p-8 border-2 border-red-500/50 shadow-2xl space-y-6 text-center">
-            
             <div className="w-16 h-16 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center border-2 border-red-200 shadow-sm">
               <AlertTriangle size={36} />
             </div>
 
             <div className="space-y-1">
               <span className="text-[10px] uppercase tracking-[0.25em] font-black text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-200">
-                ⚠️ PASE YA UTILIZADO
+                PASE YA UTILIZADO
               </span>
               <h2 className="text-2xl font-serif italic text-[#2E2820] pt-3 font-bold">
                 {confirmacion.nombre}
@@ -249,9 +338,8 @@ function CheckInContent() {
               disabled={procesando}
               className="text-xs text-slate-400 hover:text-slate-600 underline cursor-pointer font-medium"
             >
-              ¿Error de la recepcionista? Reactivar pase
+              ¿Error de recepción? Reactivar pase
             </button>
-
           </div>
         )}
 
@@ -262,7 +350,6 @@ function CheckInContent() {
         </div>
 
       </div>
-
     </div>
   );
 }
